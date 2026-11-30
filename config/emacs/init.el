@@ -75,11 +75,10 @@
 ;; protobuf-related settings.
 (load "zkj-protobuf")
 
-;; Magit gbp mode.
+;; Magit.
 (use-package magit
   :bind (("C-x g" . magit-status))
   :config
-  (load "zkj-gbp")
   ;; magit: don’t restore old window configurations
   (setq magit-bury-buffer-function 'magit-mode-quit-window))
 
