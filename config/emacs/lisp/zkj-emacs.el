@@ -541,4 +541,7 @@ If you unset the urgency, you still have to visit the frame to make the urgency 
   :init
   ;; Expand the list of untracked directories by default,
   ;; otherwise they are easy to miss.
-  (setq magit-section-initial-visibility-alist '((untracked . show))))
+  ;; Also expand the list of recent commits by default,
+  ;; so that it’s easy to get context on what happened.
+  (setq magit-section-initial-visibility-alist '((untracked . show)
+                                                 (recent . show))))
