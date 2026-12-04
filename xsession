@@ -119,14 +119,18 @@ export EDITOR=vim
 # # Make Java SWT use GTK3, which has better hidpi support:
 # export SWT_GTK3=1
 
-# Needed for GTK3 programs like Evince, Geeqie, GIMP 3, … to scale correctly:
-#
-# NOTE: Chrome 131+ scales incorrectly when GDK_SCALE is set:
-# https://mas.to/@zekjur/113475631028231867
-# …but that needs to be worked around in Chrome,
-# e.g. by using --force-device-scale-factor=3 in ~/.config/chrome-flags.conf
-export GDK_SCALE=2
-export GDK_DPI_SCALE=0.5
+# Publish the hi-DPI scale via XSETTINGS, like GNOME does. GTK and Chrome
+# both read gtk-xft-dpi as the DPI per *unscaled* pixel and multiply it with
+# the window scale. Without XSETTINGS, gtk-xft-dpi is Xft.dpi (288 on midna),
+# so the old GDK_SCALE=2 + GDK_DPI_SCALE=0.5 only worked for GTK: Chrome 131+
+# ignores GDK_DPI_SCALE and scaled 2 × 3 = 6
+# (https://mas.to/@zekjur/113475631028231867).
+dpi=$(xrdb -get Xft.dpi)
+scale=$(( dpi / 96 ))
+printf 'Gdk/WindowScalingFactor %d\nGdk/UnscaledDPI %d\n' \
+	"$scale" "$(( dpi * 1024 / scale ))" > "$XDG_RUNTIME_DIR/xsettingsd.conf"
+xsettingsd -c "$XDG_RUNTIME_DIR/xsettingsd.conf" &
+
 # Needed for some Qt programs like Wireshark to scale correctly:
 # The default depends on whether the program was updated apparently.
 # Most programs I tried behaved as if QT_AUTO_SCREEN_SCALE_FACTOR=1,
