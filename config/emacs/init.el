@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t -*-
 ;;;; © 2012-2013 Michael Stapelberg (BSD-licensed)
 ;;;;
 ;;;; ~/.emacs.d/init.el sets up the load-path and loads modular pieces

@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t -*-
 (provide 'zkj-protobuf)
 
 ;; NOTE: (setq jit-lock-defer-time 0.01) makes the distri build of

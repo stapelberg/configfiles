@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t -*-
 ;;;; © 2012-2013 Michael Stapelberg (BSD-licensed)
 ;;;;
 ;;;; ~/.emacs.d/lisp/zkj-go.el sets go-specific
@@ -6,6 +7,8 @@
 
 (defun zkj-go-test-at-point ()
   (interactive)
+  (defvar go-test-args)
+  (defvar go-test-verbose)
   (let ((go-test-args "-count=1")
 	(go-test-verbose t))
     (go-test-current-test)))

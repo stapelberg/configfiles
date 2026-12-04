@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t -*-
 ;;;; © 2012 Michael Stapelberg (BSD-licensed)
 ;;;;
 ;;;; ~/.emacs.d/lisp/zkj-emacs.el sets general emacs configuration
@@ -126,6 +127,7 @@
 (defun my-expand-file-name-at-point ()
   "Use hippie-expand to expand the filename"
   (interactive)
+  (defvar hippie-expand-try-functions-list)
   (let ((hippie-expand-try-functions-list '(try-complete-file-name-partially try-complete-file-name)))
     (call-interactively 'hippie-expand)))
 

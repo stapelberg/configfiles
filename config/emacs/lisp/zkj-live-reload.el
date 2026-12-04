@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t -*-
 (provide 'zkj-live-reload)
 
 (add-to-list

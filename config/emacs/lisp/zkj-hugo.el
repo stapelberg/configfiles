@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t -*-
 (provide 'zkj-hugo)
 
 (defun hugo-replace-key (key val)

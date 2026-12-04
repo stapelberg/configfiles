@@ -1,3 +1,4 @@
+;;; -*- lexical-binding: t -*-
 ;;;; © 2012 Michael Stapelberg (BSD-licensed)
 ;;;;
 ;;;; ~/.emacs.d/lisp/zkj-perl.el sets Perl-specific
