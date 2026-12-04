@@ -79,7 +79,7 @@ bindsym $mod+period exec --no-startup-id dunstctl close
 bindsym $mod+i [title="irssi: "] focus
 
 # https://github.com/i3/i3/pull/3748
-set $i3lock ~/i3lock/build/i3lock --image ~/graffiti.rgb --raw 3840x2160:rgb
+set $i3lock i3lock --image ~/graffiti.rgb --raw 3840x2160:rgb
 exec --no-startup-id xss-lock --transfer-sleep-lock -- $i3lock --nofork
 
 # Try starting nm-applet, the most popular way to manage wireless networks.
