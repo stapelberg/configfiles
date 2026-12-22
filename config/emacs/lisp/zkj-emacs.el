@@ -478,6 +478,8 @@ If you unset the urgency, you still have to visit the frame to make the urgency 
   ;; No code-action lightbulb in the margin (terminal font lacks the glyph);
   ;; the eldoc hint is enough.
   (setq eglot-code-action-indications '(eldoc-hint))
+  ;; Semantic tokens result in excessive syntax highlighting; turn it off.
+  (add-to-list 'eglot-ignored-server-capabilities :semanticTokensProvider)
   (add-to-list 'eglot-server-programs '((c++-mode c-mode) "clangd"))
   (add-to-list 'eglot-server-programs '((nix-mode) "nixd")))
 
