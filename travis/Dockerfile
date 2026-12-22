@@ -10,6 +10,10 @@ RUN echo 'APT::Acquire::Retries "5";' > /etc/apt/apt.conf.d/80retry
 # kB/s)) are not any better than httpredir.debian.org (Fetched 123 MB in 34s
 # (3608 kB/s)). Hence, let’s stick with httpredir.debian.org (default) for now.
 
+# Workaround: emacs 1:31.1+1-1 registers alternatives, see
+# https://bugs.debian.org/1158581
+RUN mkdir -p /usr/share/applications
+
 RUN apt-get update && \
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     emacs ca-certificates git && \
